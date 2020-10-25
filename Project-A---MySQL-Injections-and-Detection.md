@@ -17,4 +17,24 @@
 ---
 ### `Threat Simulation`
 ---
-##### 
+##### This was the first SQL injection I attempted. I entered in the value `1` and it printed out to me the first entry in the SQL database that was “true”. This shows what the server is supposed to be printing back to you.
+Screenshot
+##### The second injection is a statement that is interpreted by the SQL database as “Always True”. This is done by entering a random character, in this case it was %. This will almost definitely not equal anything in the database, so it is interpreted as “false”. The or 0=0 is included because that will be interpreted as true. This injection together will then return every entry contained in the database. 
+##### The exact syntax is `%’ or ‘0’=’0`
+Screenshot
+##### The third injection I simulated was the highlighted statement in the screenshot below. This statement included some text that when interpreted by the database, it returns the version of the mysql database running. In this case, the version of the sql database running on the DVWA was 5.0.51a-3ubuntu5. 
+##### The exact syntax was `%’ or 0=0 union select null, version() #`
+Screenshot
+##### The fourth injection I carried out was the same syntax as the last, but instead of adding version() # at the end of the injection, the syntax added user() #. This injection returned the name of the user account which is handling the backend PHP code interacting between the database and the webserver.
+##### The exact syntax was `%’ or 0=0 union select null, user() #`
+Screenshot
+##### The fifth injection I simulated was again, same syntax as the last, but rather than providing the name of the user account, it returns the name of the MySql database being interacted with by the text box.
+##### The exact syntax was `%’ or 0=0 union select null, database() #`
+Screenshot
+##### The sixth injection I simulated was a bit more advanced, and was purposed to display all of the tables contained within the information_schema databse on the MySQL server. The information_schema database is generally the database in MySQL which deals with storing the information about all the other databases on the server. 
+##### The exact syntax was `%’ or 0=0 union select null, table_name from information_schema.tables #`
+Screenshot
+---
+### `Hunting SQLi`
+---
+#####
