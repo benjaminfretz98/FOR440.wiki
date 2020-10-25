@@ -76,3 +76,9 @@ requests should be viewable from multiple different sources. The two detection t
 ### `SQLi in Zeek viewed with Kibana`
 ---
 ##### Launch Kibana and navigate to the Zeek-HTTP dashboard. 
+##### From here, add a filter with the options `destination_ip is 192.168.8.6`, or whatever IP is assigned to your DVWA server. 
+![](https://github.com/benjaminfretz98/FOR440/blob/master/440Screenshots/kibana1.jpg)
+##### Once applied, the traffic that has occurred on the webserver is displayed. Scrolling down through the different available charts and statistic visualizations, find the `URI` list. This list will show all of the URI's that Zeek collected which were destined for DWVA's IP address. Here in lies all of the different SQL injections that were run against the webserver.
+![](https://github.com/benjaminfretz98/FOR440/blob/master/440Screenshots/kibana2.jpg)
+
+---
