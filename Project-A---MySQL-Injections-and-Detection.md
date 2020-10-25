@@ -19,6 +19,7 @@
 ---
 ##### This was the first SQL injection I attempted. I entered in the value `1` and it printed out to me the first entry in the SQL database that was “true”. This shows what the server is supposed to be printing back to you.
 ![](https://github.com/benjaminfretz98/FOR440/blob/master/440Screenshots/sqli4.JPG)
+
 ##### The second injection is a statement that is interpreted by the SQL database as “Always True”. This is done by entering a random character, in this case it was %. This will almost definitely not equal anything in the database, so it is interpreted as “false”. The or 0=0 is included because that will be interpreted as true. This injection together will then return every entry contained in the database. 
 ##### The exact syntax is `%’ or ‘0’=’0`
 ![](https://github.com/benjaminfretz98/FOR440/blob/master/440Screenshots/sqli5.JPG)
@@ -42,4 +43,4 @@
 ---
 ### `Hunting SQLi`
 ---
-#####
+##### Now that we have completed numerous successful SQL injections against the webserver on our monitored network, the logs generated from these requests should be viewable from multiple different sources. The two detection tools I used in this example are Zeek and Sguil.
