@@ -2,7 +2,7 @@
 ---
 ### This page is going to be the technical documentation necessary to recreate the execution and detection of numerous MySQL statements against the Damn Vulnerable Web Application (DWVA)
 ---
-### `Required Environment`
+### `Prepare Environment`
 ---
 ##### The first step to the threat simulation part of this lab is to power on the following boxes
 
@@ -61,5 +61,18 @@ requests should be viewable from multiple different sources. The two detection t
 ### `SQLi in Sguil`
 ---
 
-##### Sguil should have captured every signle one of those SQLi injections, and more. Ensure to listen on both interfaces (this will only be available if you set the interface to promiscuous mode).
-#####
+##### If configured properly, Sguil should have captured every single one of those SQLi injections, and more! 
+![](https://github.com/benjaminfretz98/FOR440/blob/master/440Screenshots/sqli10.JPG)
+##### You can see by reading the Event Message pane, there are many notifications of Possible SQL Injections, all of which are destined for the webserver on the network (192.168.8.6). 
+##### To investigate further, you can right-click on the `CNT` column, and `View Correlated Events`. This will show you all of the events that occurred that were very similar. You can also simply click on any event that you initially see which contains mention of an SQL injection, then check off the box `Show Packet Data` in the lower right-hand pane. This will then reveal the SQLi HTTP request against the server, which will be different depending on whichever event you investigate. 
+##### This is the packet containing the injection which returned the version of the SQL database
+![](https://github.com/benjaminfretz98/FOR440/blob/master/440Screenshots/sguil2.jpg)
+##### This is the packet containing the injection which returned the name of the backend SQL user
+![](https://github.com/benjaminfretz98/FOR440/blob/master/440Screenshots/sguil3.jpg)
+##### This is the packet containing the injection which returned the information_schema table of the SQL server
+![](https://github.com/benjaminfretz98/FOR440/blob/master/440Screenshots/sguil4.jpg)
+
+---
+### `SQLi in Zeek viewed with Kibana`
+---
+##### Launch Kibana and navigate to the Zeek-HTTP dashboard. 
