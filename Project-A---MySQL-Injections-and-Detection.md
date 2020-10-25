@@ -10,9 +10,8 @@
 * Security Onion | `192.168.8.3/24`
 * Kali Linux | `192.168.8.50/24`
 
-##### Following this, ensure Security Onion has an adapter set to promiscuous mode so it has the capability to sniff network traffic over its adapter. I used the Kali Linux box to access the DVWA (located on Metasploitable) through a web browser. Navigate to the IP address of the Metasploitable box and you should land on the following page.
-
-##### If you `ifconfig | grep -i promisc` and nothing is returned, you need to set your interface to promiscuous mode. `ifconfig <interface> promisc` 
+##### Ensure the interface you want to listen with on Security Onion is set to promiscuous mode. Sguil will not capture the attack if otherwise. If you `ifconfig | grep -i promisc` and nothing is returned, you need to set your interface to promiscuous mode. `ifconfig <interface> promisc` 
+##### I used the Kali Linux box to access the DVWA (located on Metasploitable) through a web browser. Navigate to the IP address of the Metasploitable box and you should land on the following page.
 ![](https://github.com/benjaminfretz98/FOR440/blob/master/440Screenshots/sqli1.JPG)
 
 ##### Click on DWVA, and you will be redirected. Login with `admin:password`, and you will be presented with the main `Home` screen of the DWVA. Using the navigation column on the left-hand side of the page, select the option `SQL Injection`
