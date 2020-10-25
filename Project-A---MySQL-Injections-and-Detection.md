@@ -10,7 +10,10 @@
 * Security Onion | `192.168.8.3/24`
 * Kali Linux | `192.168.8.50/24`
 
-##### Ensure the interface you want to listen with on Security Onion is set to promiscuous mode. Sguil will not capture the attack if otherwise. If you `ifconfig | grep -i promisc` and nothing is returned, you need to set your interface to promiscuous mode. `ifconfig <interface> promisc` 
+##### Ensure the interface you want to listen with on Security Onion is set to promiscuous mode. Sguil will not capture the attack if otherwise. If you `ifconfig | grep -i promisc` and nothing is returned, you need to set your interface to promiscuous mode. `ifconfig <interface> promisc`. Once your grep output looks similar to the screenshot below, launch Sguil (icon on Security Onion desktop). Login using the configured credentials, and ensure to select ALL adapters (or at least the adapter you want to listen through).
+![](https://github.com/benjaminfretz98/FOR440/blob/master/440Screenshots/grep.JPG) 
+![](https://github.com/benjaminfretz98/FOR440/blob/master/440Screenshots/sguil.JPG)
+
 ##### I used the Kali Linux box to access the DVWA (located on Metasploitable) through a web browser. Navigate to the IP address of the Metasploitable box and you should land on the following page.
 ![](https://github.com/benjaminfretz98/FOR440/blob/master/440Screenshots/sqli1.JPG)
 
@@ -58,5 +61,5 @@ requests should be viewable from multiple different sources. The two detection t
 ### `SQLi in Sguil`
 ---
 
-##### Launch Sguil. Ensure to listen on both interfaces (this will only be available if you set the interface to promiscuous mode).
-
+##### Sguil should have captured every signle one of those SQLi injections, and more. Ensure to listen on both interfaces (this will only be available if you set the interface to promiscuous mode).
+#####
